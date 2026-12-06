@@ -2,6 +2,12 @@ import random
 import sys
 import time
 from pathlib import Path
+from updater import lancer_mise_a_jour_si_disponible
+
+APP_VERSION = "1.0.0"
+GITHUB_OWNER = "vilian743"
+GITHUB_REPO = "Victor-Velour-Spawn-App"
+
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QPainterPath, QRegion
 
@@ -335,6 +341,13 @@ class Application(QMainWindow):
         self.debut_tranche += INTERVALLE_MS / 1000
         self.planifier_apparition()
 
+
+if lancer_mise_a_jour_si_disponible(
+    APP_VERSION,
+    GITHUB_OWNER,
+    GITHUB_REPO,
+):
+    sys.exit(0)
 
 app = QApplication(sys.argv)
 fenetre = Application()
