@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 from updater import lancer_mise_a_jour_si_disponible
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 GITHUB_OWNER = "vilian743"
 GITHUB_REPO = "Victor-Velour-Spawn-App"
 
